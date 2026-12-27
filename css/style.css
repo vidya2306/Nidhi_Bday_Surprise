@@ -1,7 +1,7 @@
 
 /* ==========================================================
    NIDHI — A LITTLE UNIVERSE
-   Premium romantic scrapbook theme
+   Complete responsive romantic scrapbook stylesheet
    ========================================================== */
 
 :root {
@@ -72,7 +72,7 @@ a:focus-visible {
 
 
 /* ==========================================================
-   AMBIENT BACKGROUND
+   AMBIENT MOONLIGHT BACKGROUND
    ========================================================== */
 
 .ambient-background {
@@ -108,7 +108,6 @@ a:focus-visible {
   top: 7%;
   right: 10%;
   border-radius: 50%;
-
   background: #e8c4d2;
   filter: blur(110px);
   opacity: .14;
@@ -121,7 +120,6 @@ a:focus-visible {
   top: 12%;
   right: 16%;
   border-radius: 50%;
-
   background: #fff0df;
 
   box-shadow:
@@ -156,7 +154,6 @@ a:focus-visible {
   border-radius: 50%;
   background: #fff4e9;
   opacity: .65;
-
   animation: twinkle 3.8s ease-in-out infinite;
 }
 
@@ -186,6 +183,7 @@ a:focus-visible {
   position: absolute;
   inset: 0;
   opacity: .035;
+
   background-image: url(
     "data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E"
   );
@@ -210,9 +208,7 @@ a:focus-visible {
 
 @keyframes fall {
   to {
-    transform:
-      translate3d(90px, 110vh, 0)
-      rotate(520deg);
+    transform: translate3d(90px, 110vh, 0) rotate(520deg);
     opacity: 0;
   }
 }
@@ -263,7 +259,7 @@ a:focus-visible {
 
 
 /* ==========================================================
-   OPENING EXPERIENCE
+   OPENING ENVELOPE
    ========================================================== */
 
 .intro-screen {
@@ -328,7 +324,6 @@ a:focus-visible {
   line-height: .97;
   margin: 0;
   color: #fff2f0;
-
   animation: introTextIn 1.2s .1s both;
 }
 
@@ -344,7 +339,6 @@ a:focus-visible {
   font-family: var(--serif);
   font-size: 19px;
   line-height: 1.5;
-
   animation: introTextIn 1.2s .2s both;
 }
 
@@ -394,7 +388,6 @@ a:focus-visible {
 
   padding: 20px 10px;
   background: #fff6ed;
-
   color: #73536c;
   text-align: center;
 
@@ -444,7 +437,6 @@ a:focus-visible {
   position: absolute;
   z-index: 4;
   inset: 0 0 auto 0;
-
   height: 59%;
 
   background: linear-gradient(
@@ -460,10 +452,7 @@ a:focus-visible {
   );
 
   transform-origin: top center;
-
-  transition:
-    transform .8s .2s var(--ease);
-
+  transition: transform .8s .2s var(--ease);
   backface-visibility: visible;
 }
 
@@ -476,7 +465,6 @@ a:focus-visible {
 
   top: 48%;
   left: 50%;
-
   transform: translate(-50%, -50%);
 
   display: grid;
@@ -521,6 +509,7 @@ a:focus-visible {
 
 .open-surprise-button {
   position: relative;
+
   display: inline-flex;
   align-items: center;
   gap: 19px;
@@ -584,7 +573,7 @@ a:focus-visible {
 
 
 /* ==========================================================
-   MAIN EXPERIENCE VISIBILITY
+   MAIN WEBSITE VISIBILITY
    ========================================================== */
 
 .main-website {
@@ -1008,7 +997,12 @@ a:focus-visible {
 
 
 /* ==========================================================
-   21 REASONS
+   21 REASONS — CORRECTED 3D FLIP CARDS
+
+   IMPORTANT:
+   .reason-inner is now a block-level div.
+   Front and back are also div elements.
+   This makes the 3D rotation more reliable.
    ========================================================== */
 
 .reasons-section {
@@ -1025,61 +1019,90 @@ a:focus-visible {
   margin: auto;
 
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 13px;
+  align-items: stretch;
 }
 
 .reason-card {
-  min-height: 155px;
-  perspective: 900px;
-  cursor: pointer;
+  display: block;
+  position: relative;
 
+  width: 100%;
+  height: 155px;
+  min-width: 0;
+  min-height: 0;
+
+  padding: 0;
   border: 0;
   border-radius: 13px;
-  background: transparent;
-  padding: 0;
 
+  background: transparent;
+  cursor: pointer;
+
+  perspective: 1200px;
+  -webkit-perspective: 1200px;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  text-align: center;
   outline-offset: 5px;
 }
 
 .reason-inner {
+  display: block;
+  position: relative;
+
   width: 100%;
   height: 100%;
-  min-height: 155px;
 
-  position: relative;
+  transform: rotateY(0deg);
   transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
 
-  transition: transform .75s var(--ease);
+  transition:
+    transform .8s cubic-bezier(.2, .75, .25, 1);
+  -webkit-transition:
+    -webkit-transform .8s cubic-bezier(.2, .75, .25, 1);
 }
 
 .reason-card.flipped .reason-inner {
   transform: rotateY(180deg);
+  -webkit-transform: rotateY(180deg);
 }
 
 .reason-face {
   position: absolute;
   inset: 0;
 
-  backface-visibility: hidden;
-
-  border: 1px solid #e6c5d32c;
-  border-radius: 13px;
-
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  flex-direction: column;
+
+  width: 100%;
+  height: 100%;
+
+  padding: 14px;
+
+  border: 1px solid #e6c5d34d;
+  border-radius: 13px;
 
   text-align: center;
-  padding: 14px;
+
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 .reason-front {
+  transform: rotateY(0deg);
+  -webkit-transform: rotateY(0deg);
+
   background: linear-gradient(
     145deg,
-    #ffffff0e,
-    #d7afc014
+    #ffffff12,
+    #d7afc022
   );
 
   box-shadow: inset 0 0 24px #e8bfd10a;
@@ -1102,6 +1125,7 @@ a:focus-visible {
 
 .reason-back {
   transform: rotateY(180deg);
+  -webkit-transform: rotateY(180deg);
 
   background: linear-gradient(
     145deg,
@@ -1110,14 +1134,16 @@ a:focus-visible {
   );
 
   color: #59445f;
-  box-shadow: 0 0 28px #e3b7cd22;
+  box-shadow: 0 0 28px #e3b7cd33;
 }
 
 .reason-back p {
   font-family: var(--serif);
   font-size: 17px;
-  line-height: 1.25;
+  line-height: 1.3;
+  color: #59445f;
   margin: 0;
+  overflow-wrap: anywhere;
 }
 
 .reason-back span {
@@ -1127,8 +1153,8 @@ a:focus-visible {
 }
 
 .reason-card:hover .reason-front {
-  border-color: #e6c5d38a;
-  box-shadow: 0 0 24px #e8bfd122;
+  border-color: #e6c5d3a0;
+  box-shadow: 0 0 24px #e8bfd133;
 }
 
 .reasons-footer {
@@ -1141,7 +1167,7 @@ a:focus-visible {
 
 
 /* ==========================================================
-   MEMORY GALLERY
+   PHOTO MEMORY GALLERY
    ========================================================== */
 
 .memories-section {
@@ -1200,6 +1226,9 @@ a:focus-visible {
   transition:
     transform .4s var(--ease),
     box-shadow .4s;
+
+  appearance: none;
+  -webkit-appearance: none;
 }
 
 .memory-card:hover {
@@ -1294,7 +1323,7 @@ a:focus-visible {
 
 
 /* ==========================================================
-   INTERACTIVE NOTES
+   INTERACTIVE LITTLE NOTES
    ========================================================== */
 
 .little-things-section {
@@ -1460,7 +1489,7 @@ a:focus-visible {
 
 
 /* ==========================================================
-   FINAL MESSAGE
+   FINAL BIRTHDAY MESSAGE
    ========================================================== */
 
 .final-section {
@@ -1560,7 +1589,7 @@ a:focus-visible {
 
 
 /* ==========================================================
-   FOOTER
+   WEBSITE FOOTER
    ========================================================== */
 
 .site-footer {
@@ -1639,7 +1668,6 @@ a:focus-visible {
 
 .lightbox-nav {
   top: 50%;
-
   transform: translateY(-50%);
 
   width: 45px;
@@ -1720,7 +1748,7 @@ a:focus-visible {
 
 
 /* ==========================================================
-   MUSIC CONTROL
+   OPTIONAL MUSIC BUTTON
    ========================================================== */
 
 .music-toggle {
@@ -1757,6 +1785,10 @@ a:focus-visible {
   animation: gentleGlow 2s infinite;
 }
 
+.music-toggle.music-unavailable {
+  display: none !important;
+}
+
 
 /* ==========================================================
    SCROLL REVEAL
@@ -1778,13 +1810,13 @@ a:focus-visible {
 
 
 /* ==========================================================
-   TABLETS
+   TABLET RESPONSIVENESS
    ========================================================== */
 
 @media (max-width: 900px) {
 
   .reasons-grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .lightbox-figure {
@@ -1806,12 +1838,11 @@ a:focus-visible {
     font-size: 18px;
     margin: 8px 0;
   }
-
 }
 
 
 /* ==========================================================
-   MOBILE
+   MOBILE RESPONSIVENESS
    ========================================================== */
 
 @media (max-width: 650px) {
@@ -1876,7 +1907,6 @@ a:focus-visible {
   .moon {
     width: 58px;
     height: 58px;
-
     right: 13%;
     top: 12%;
   }
@@ -1884,7 +1914,6 @@ a:focus-visible {
   .moon::after {
     width: 54px;
     height: 54px;
-
     left: 17px;
     top: -9px;
   }
@@ -1922,14 +1951,18 @@ a:focus-visible {
     font-size: 33px;
   }
 
+  /* Mobile flip-card layout */
   .reasons-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 9px;
   }
 
-  .reason-card,
+  .reason-card {
+    height: 135px;
+  }
+
   .reason-inner {
-    min-height: 135px;
+    height: 100%;
   }
 
   .reason-face {
@@ -2032,7 +2065,6 @@ a:focus-visible {
     margin-top: 10px;
     margin-bottom: 0;
   }
-
 }
 
 
@@ -2043,7 +2075,7 @@ a:focus-visible {
 @media (max-width: 380px) {
 
   .reasons-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .notes-grid {
@@ -2063,7 +2095,6 @@ a:focus-visible {
     margin-top: 0;
     margin-bottom: -10px;
   }
-
 }
 
 
@@ -2088,117 +2119,5 @@ a:focus-visible {
     opacity: 1;
     transform: none;
   }
- .music-toggle.music-unavailable {
-  display: none !important;
-}
-   
-.reason-card {
-  display: block;
-  width: 100%;
-  min-width: 0;
-  min-height: 155px;
-  padding: 0;
-  border: 0;
-  border-radius: 13px;
-  background: transparent;
-  cursor: pointer;
-  perspective: 1000px;
-  -webkit-appearance: none;
-  appearance: none;
-}
-
-.reason-inner {
-  display: block;
-  position: relative;
-  width: 100%;
-  height: 155px;
-
-  transform-style: preserve-3d;
-  -webkit-transform-style: preserve-3d;
-
-  transition: transform 0.8s cubic-bezier(.2,.75,.25,1);
-}
-
-.reason-card.flipped .reason-inner {
-  transform: rotateY(180deg);
-}
-
-.reason-face {
-  position: absolute;
-  inset: 0;
-
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-
-  padding: 14px;
-
-  border: 1px solid #e6c5d34d;
-  border-radius: 13px;
-
-  text-align: center;
-
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-
-.reason-front {
-  transform: rotateY(0deg) translateZ(1px);
-
-  background: linear-gradient(
-    145deg,
-    #ffffff12,
-    #d7afc022
-  );
-}
-
-.reason-back {
-  transform: rotateY(180deg) translateZ(1px);
-
-  background: linear-gradient(
-    145deg,
-    #f1dce4,
-    #d9c8df
-  );
-
-  color: #59445f;
-  box-shadow: 0 0 28px #e3b7cd33;
-}
-
-.reason-back p {
-  font-family: var(--serif);
-  font-size: 17px;
-  line-height: 1.3;
-  margin: 0;
-  color: #59445f;
-}
-
-.reason-back span {
-  color: #a76d89;
-  margin-top: 8px;
-}
-
-.reason-card:hover .reason-front {
-  border-color: #e6c5d3a0;
-  box-shadow: 0 0 24px #e8bfd133;
-}
-
-@media (max-width: 650px) {
-  .reason-card,
-  .reason-inner {
-    min-height: 135px;
-  }
-
-  .reason-inner {
-    height: 135px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .reason-inner {
-    transition: none;
-  }
-}
 
 }
