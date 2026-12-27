@@ -106,16 +106,7 @@ const memories = [
 
   {
     id: 1,
-    image: "assets/photos/photo1.jpg.jpg",
-    title: "That Beautiful Day",
-    date: "",
-    message: "I didn't know this moment would become one of my favourite memories.",
-    ratio: "4 / 5"
-  },
-
-  {
-    id: 2,
-    image: "assets/photos/photo2.jpg.jpg",
+    image: "photos/photo1.jpg.jpg",
     title: "Your Smile",
     date: "",
     message: "I could look at this smile a thousand times and never get tired of it.",
@@ -123,56 +114,65 @@ const memories = [
   },
 
   {
+    id: 2,
+    image: "photos/photo2.jpg.jpg",
+    title: "US",
+    date: "",
+    message: "Snap k pic tha socha ye bhi add krdeta hu thoda asthetic lgegega",
+    ratio: "4 / 5"
+  },
+
+  {
     id: 3,
-    image: "assets/photos/photo3.jpg.jpg",
+    image: "photos/photo3.jpg.jpg",
     title: "My Favourite Person",
     date: "",
-    message: "Somehow, every picture with you becomes my favourite picture.",
+    message: "So many things in the frame to look at but i cant take my eyes off you",
     ratio: "4 / 5"
   },
 
   {
     id: 4,
-    image: "assets/photos/photo4.jpg.jpg",
-    title: "A Little Moment",
+    image: "photos/photo4.jpg.jpg",
+    title: "Hot lady",
     date: "",
-    message: "A small moment, a lovely memory, and a feeling I want to keep.",
+    message: "My sexy lady, watching u in black is still on my wishlist",
     ratio: "4 / 5"
   },
 
   {
     id: 5,
-    image: "assets/photos/photo5.jpg.jpg",
+    image: "photos/photo5.jpg.jpg",
     title: "One for the Album",
     date: "",
-    message: "If I could save a feeling inside a photograph, it would be this one.",
+    message: "Probably our picture but yet the memorable one Babe ",
     ratio: "4 / 5"
   },
 
   {
     id: 6,
-    image: "assets/photos/photo6.jpg.jpg",
-    title: "Just Us",
+    image: "photos/photo6.jpg.jpg",
+    title: "Just U",
     date: "",
-    message: "Nothing extraordinary had to happen. Being here was enough.",
+    message: "This picture of yours maked me stare the screen for hours sometimes.",
     ratio: "4 / 5"
   },
 
   {
     id: 7,
-    image: "assets/photos/photo7.jpg.jpg",
-    title: "A Day to Keep",
+    image: "photos/photo7.jpg.jpg",
+    title: "A Date to remember",
     date: "",
-    message: "I hope we get to look back at this and smile for years.",
+    message: "Our first date ended with walk by the lake and sunset .. Really Romantic",
     ratio: "4 / 5"
   },
 
   {
     id: 8,
-    image: "assets/photos/photo8.jpg.jpg",
-    title: "More Memories Ahead",
+    image: "photos/photo8.jpg.jpg",
+    title: "Nights with u ",
     date: "",
-    message: "One page from our story, with so many beautiful pages still unwritten.",
+    message: "So many no of time we fall asleep while on the call and i love to adore u while u sleep",
     ratio: "4 / 5"
   }
 
