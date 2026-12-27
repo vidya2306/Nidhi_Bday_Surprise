@@ -2088,5 +2088,7 @@ a:focus-visible {
     opacity: 1;
     transform: none;
   }
-
+ .music-toggle.music-unavailable {
+  display: none !important;
+}
 }
